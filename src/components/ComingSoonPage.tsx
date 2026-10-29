@@ -2,11 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { submitRoyalCircleMember } from "../services/api";
 
-interface ComingSoonPageProps {
-  onUnlock?: () => void;
-}
-
-export const ComingSoonPage: React.FC<ComingSoonPageProps> = ({ onUnlock }) => {
+export const ComingSoonPage: React.FC = () => {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -43,24 +39,18 @@ export const ComingSoonPage: React.FC<ComingSoonPageProps> = ({ onUnlock }) => {
       <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-[#D4AF37]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#9370DB]/10 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Top Header / Royal Crest */}
+      {/* Top Header / Royal Crest (Static non-clickable branding) */}
       <motion.header 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="relative z-10 flex flex-col items-center text-center mt-2"
+        className="relative z-10 flex flex-col items-center text-center mt-2 pointer-events-none"
       >
-        <button 
-          onClick={onUnlock}
-          title="Patiyala Palace Seal"
-          className="group focus:outline-none transition-transform hover:scale-105 active:scale-95"
-        >
-          <img
-            src="/assets/logo/PATIALA_PALACE_LOGO.png"
-            alt="Patiyala Palace Crest"
-            className="h-16 sm:h-20 md:h-24 object-contain filter drop-shadow-[0_4px_24px_rgba(212,175,55,0.35)]"
-          />
-        </button>
+        <img
+          src="/assets/logo/PATIALA_PALACE_LOGO.png"
+          alt="Patiyala Palace Crest"
+          className="h-16 sm:h-20 md:h-24 object-contain filter drop-shadow-[0_4px_24px_rgba(212,175,55,0.35)]"
+        />
         <span className="mt-3 text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#D4AF37]/80 font-medium">
           Where Royalty Meets The Barrel
         </span>
@@ -150,25 +140,20 @@ export const ComingSoonPage: React.FC<ComingSoonPageProps> = ({ onUnlock }) => {
 
       </main>
 
-      {/* Footer */}
+      {/* Static Footer with zero links / buttons */}
       <motion.footer 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1 }}
-        className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#CBD5E1]/50 tracking-[0.2em] uppercase border-t border-white/5 pt-6 gap-3"
+        className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#CBD5E1]/50 tracking-[0.2em] uppercase border-t border-white/5 pt-6 gap-3 pointer-events-none"
       >
         <span>Saksham Spirits Private Limited</span>
-        <button
-          onClick={onUnlock}
-          className="text-white/20 hover:text-[#D4AF37]/80 transition-colors text-[10px] tracking-widest cursor-pointer"
-          title="Private Cellar Preview"
-        >
+        <span className="text-[#D4AF37]/60 text-[10px] tracking-widest">
           ✦ Drink Responsibly · 25+
-        </button>
+        </span>
         <span>All Rights Reserved &copy; 2026</span>
       </motion.footer>
 
     </div>
   );
 };
-

@@ -83,16 +83,6 @@ function App() {
     );
   });
 
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("preview") === "royal" || params.get("preview") === "true") {
-      sessionStorage.setItem("patiyala_preview_unlocked", "true");
-      return true;
-    }
-    return sessionStorage.getItem("patiyala_preview_unlocked") === "true";
-  });
-
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -175,15 +165,8 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (COMING_SOON_ACTIVE && !isUnlocked) {
-    return (
-      <ComingSoonPage
-        onUnlock={() => {
-          sessionStorage.setItem("patiyala_preview_unlocked", "true");
-          setIsUnlocked(true);
-        }}
-      />
-    );
+  if (COMING_SOON_ACTIVE) {
+    return <ComingSoonPage />;
   }
 
   return (
