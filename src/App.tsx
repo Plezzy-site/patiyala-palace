@@ -27,6 +27,10 @@ import { OurCocktailsPage } from "./sections/OurCocktailsPage";
 import { OurStoryPage } from "./sections/OurStoryPage";
 import { PalaceSessionsPage } from "./sections/PalaceSessionsPage";
 import { FindUsPage } from "./sections/FindUsPage";
+import { ComingSoonPage } from "./components/ComingSoonPage";
+
+// Global launch gate: set to true to display the luxury Coming Soon page to all visitors
+const COMING_SOON_ACTIVE = true;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,6 +81,16 @@ function App() {
       localStorage.getItem("patiala_age_verified") === "true" ||
       (import.meta.env.DEV && new URLSearchParams(window.location.search).get("verified") === "true")
     );
+  });
+
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("preview") === "royal" || params.get("preview") === "true") {
+      sessionStorage.setItem("patiyala_preview_unlocked", "true");
+      return true;
+    }
+    return sessionStorage.getItem("patiyala_preview_unlocked") === "true";
   });
 
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -160,6 +174,17 @@ function App() {
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  if (COMING_SOON_ACTIVE && !isUnlocked) {
+    return (
+      <ComingSoonPage
+        onUnlock={() => {
+          sessionStorage.setItem("patiyala_preview_unlocked", "true");
+          setIsUnlocked(true);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="relative w-full min-h-screen bg-[#020818] text-white overflow-x-hidden selection:bg-[#CBD5E1] selection:text-black font-sans border-0 sm:border-[4px] md:border-[6px] lg:border-[8px] border-[#CBD5E1]/30">
