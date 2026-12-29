@@ -43,20 +43,21 @@ export const MonkeyEditorialSection: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="relative lg:col-span-7 h-[50vh] sm:h-[65vh] lg:h-full min-h-[320px] rounded-2xl sm:rounded-3xl overflow-hidden bg-black group select-none shadow-2xl border border-[#CBD5E1]/30 flex flex-col justify-between p-4 sm:p-10 md:p-12"
         >
-          {/* Background Video */}
+          {/* Background Video (uncropped full frame) */}
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+            preload="metadata"
+            className="absolute inset-0 w-full h-full object-contain object-center"
           >
-            <source src="/assets/video/Saksham-6.mp4" type="video/mp4" />
-            <source src="/assets/video/Saksham-6.mov" type="video/quicktime" />
+            <source src="/assets/video/C0205_1.mp4" type="video/mp4" />
           </video>
 
-          {/* Video Dark Overlays for Ultra Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/95 via-black/40 to-black/60 pointer-events-none" />
+          {/* Subtle edge overlays for text readability without hiding the video */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/85 via-transparent to-black/45 pointer-events-none" />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#020818]/85 via-black/15 to-transparent pointer-events-none" />
 
           {/* Top Eyebrow Tag */}
           <div className="relative z-10 flex items-center justify-between">
