@@ -137,36 +137,39 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
   const modalScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (activeCocktail) {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      (window as any).__lenis?.stop();
-      return () => {
-        document.body.style.overflow = prevOverflow;
-        (window as any).__lenis?.start();
-      };
-    }
+    if (!activeCocktail) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    (window as any).__lenis?.stop();
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveCocktail(null);
+    };
+    window.addEventListener("keydown", handleKey);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      (window as any).__lenis?.start();
+      window.removeEventListener("keydown", handleKey);
+    };
   }, [activeCocktail]);
 
   return (
-    <section className="relative w-full py-14 sm:py-20 md:py-24 px-3 sm:px-6 md:px-8 select-none">
-      
+    <section className="relative w-full py-12 sm:py-16 md:py-20 lg:py-24 select-none">
       {/* Centered Content Container flowing directly on main silk background */}
-      <div className="relative max-w-7xl mx-auto z-10">
+      <div className="relative palace-container z-10">
 
         {/* ========================================================
             1. SECTION TITLE (LUXURY EDITORIAL SERIF)
         ======================================================== */}
-        <div className="text-center mb-10 sm:mb-14 md:mb-16 select-none relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-[#CBD5E1]/30 mb-3.5 shadow-lg">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E2E8F0] animate-pulse" />
-            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-[#E2E8F0]">
-              PALACE MIXOLOGY
-            </span>
+        <div className="text-center mb-8 sm:mb-12 md:mb-14 select-none relative z-10">
+          <div className="palace-eyebrow mb-3.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E2E8F0]" />
+            <span>PALACE MIXOLOGY</span>
           </div>
 
-          <h2 className="font-serif font-normal text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight leading-none drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
-            Palace <span className="italic font-light text-[#E2E8F0] drop-shadow-[0_0_35px_rgba(226,232,240,0.35)]">Cocktails</span>
+          <h2 className="font-serif font-normal text-[clamp(2.5rem,7vw,5.75rem)] text-white tracking-[-0.01em] leading-none drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
+            Palace <span className="italic font-light text-[#E2E8F0]">Cocktails</span>
           </h2>
         </div>
 
@@ -254,8 +257,8 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
 
           </div>
 
-          {/* BOTTOM ROW: 3 Equal Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+          {/* BOTTOM ROW: 3 Equal Cards (2+1 wide on tablet for breathing room) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
             
             {/* Card 3: Bottom Left (Old Fashioned) */}
             <motion.div
@@ -271,23 +274,23 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
               />
 
               {/* Corner Pill Badge */}
-              <div className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#020818]/70 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#CBD5E1] group-hover:text-black transition-all duration-300">
+              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
                 +
               </div>
 
               {/* Permanent Elegant Gradient & Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/90 via-[#020818]/30 to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
-                <span className="text-[9px] font-mono tracking-widest text-[#CBD5E1]/80 uppercase mb-1">
+                <span className="text-[10px] font-sans font-semibold tracking-[0.22em] text-[#CBD5E1]/85 uppercase mb-1">
                   Connoisseur
                 </span>
-                <h3 className="font-serif font-normal text-lg sm:text-xl text-white tracking-wide leading-tight">
+                <h3 className="font-serif font-normal text-xl sm:text-2xl text-white tracking-wide leading-tight">
                   The Old Fashioned
                 </h3>
-                <p className="font-serif font-light text-[11px] text-[#CBD5E1]/80 mt-0.5 line-clamp-1">
+                <p className="font-sans font-light text-xs text-[#CBD5E1]/80 mt-0.5 line-clamp-1">
                   Angostura & hand-carved crystal ice
                 </p>
                 <div className="mt-2.5">
-                  <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
+                  <span className="inline-flex items-center gap-1 font-sans text-[10px] font-semibold tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
                     Recipe ↗
                   </span>
                 </div>
@@ -308,23 +311,23 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
               />
 
               {/* Corner Pill Badge */}
-              <div className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#020818]/70 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#CBD5E1] group-hover:text-black transition-all duration-300">
+              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
                 +
               </div>
 
               {/* Permanent Elegant Gradient & Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/90 via-[#020818]/30 to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
-                <span className="text-[9px] font-mono tracking-widest text-[#CBD5E1]/80 uppercase mb-1">
+                <span className="text-[10px] font-sans font-semibold tracking-[0.22em] text-[#CBD5E1]/85 uppercase mb-1">
                   Digestif
                 </span>
-                <h3 className="font-serif font-normal text-lg sm:text-xl text-white tracking-wide leading-tight">
+                <h3 className="font-serif font-normal text-xl sm:text-2xl text-white tracking-wide leading-tight">
                   Espresso Martini
                 </h3>
-                <p className="font-serif font-light text-[11px] text-[#CBD5E1]/80 mt-0.5 line-clamp-1">
+                <p className="font-sans font-light text-xs text-[#CBD5E1]/80 mt-0.5 line-clamp-1">
                   Fresh roasted espresso & velvety crema
                 </p>
                 <div className="mt-2.5">
-                  <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
+                  <span className="inline-flex items-center gap-1 font-sans text-[10px] font-semibold tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
                     Recipe ↗
                   </span>
                 </div>
@@ -336,7 +339,7 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
               onClick={() => setActiveCocktail(FIVE_FEATURED_COCKTAILS[4])}
-              className="group relative aspect-square sm:aspect-[4/5] lg:aspect-square rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#041235]/80 backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.25)] transition-all duration-500"
+              className="sm:col-span-2 lg:col-span-1 group relative aspect-square sm:aspect-[16/9] lg:aspect-square rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#041235]/80 backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.25)] transition-all duration-500"
             >
               <img
                 src={FIVE_FEATURED_COCKTAILS[4].image}
@@ -345,23 +348,23 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
               />
 
               {/* Corner Pill Badge */}
-              <div className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#020818]/70 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#CBD5E1] group-hover:text-black transition-all duration-300">
+              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
                 +
               </div>
 
               {/* Permanent Elegant Gradient & Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/90 via-[#020818]/30 to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
-                <span className="text-[9px] font-mono tracking-widest text-[#CBD5E1]/80 uppercase mb-1">
+                <span className="text-[10px] font-sans font-semibold tracking-[0.22em] text-[#CBD5E1]/85 uppercase mb-1">
                   Manhattan Twist
                 </span>
-                <h3 className="font-serif font-normal text-lg sm:text-xl text-white tracking-wide leading-tight">
+                <h3 className="font-serif font-normal text-xl sm:text-2xl text-white tracking-wide leading-tight">
                   The Sovereign Rob
                 </h3>
-                <p className="font-serif font-light text-[11px] text-[#CBD5E1]/80 mt-0.5 line-clamp-1">
+                <p className="font-sans font-light text-xs text-[#CBD5E1]/80 mt-0.5 line-clamp-1">
                   Sweet Italian vermouth & maraschino
                 </p>
                 <div className="mt-2.5">
-                  <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
+                  <span className="inline-flex items-center gap-1 font-sans text-[10px] font-semibold tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
                     Recipe ↗
                   </span>
                 </div>
@@ -375,14 +378,14 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
         {/* ========================================================
             3. EXACT HORIZONTAL DIVIDER + CENTER PILL BUTTON (REGAL SILVER)
         ======================================================== */}
-        <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center my-10 sm:my-14 md:my-16 z-10">
+        <div className="relative w-full flex items-center justify-center my-10 sm:my-12 md:my-14 z-10">
           {/* Thin horizontal silver divider line */}
           <div className="absolute inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#CBD5E1]/40 to-transparent" />
 
           {/* Centered Pill Button */}
           <button
             onClick={onSeeAllRecipes}
-            className="relative z-10 px-8 sm:px-12 py-3 rounded-full border border-[#CBD5E1]/60 bg-[#020818]/95 hover:bg-[#E2E8F0] text-[#E2E8F0] hover:text-[#020818] font-mono text-xs sm:text-sm uppercase tracking-[0.2em] transition-all duration-300 shadow-[0_0_25px_rgba(203,213,225,0.15)] hover:shadow-[0_0_35px_rgba(226,232,240,0.35)] hover:scale-105 cursor-pointer"
+            className="relative z-10 px-8 sm:px-12 py-3.5 rounded-full border border-[#CBD5E1]/60 bg-[#020818]/95 hover:bg-[#E2E8F0] text-[#E2E8F0] hover:text-[#020818] font-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] transition-all duration-300 shadow-[0_0_25px_rgba(203,213,225,0.15)] hover:shadow-[0_0_35px_rgba(226,232,240,0.35)] hover:-translate-y-0.5 cursor-pointer"
           >
             All Recipes ↗
           </button>
@@ -396,6 +399,9 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
       <AnimatePresence>
         {activeCocktail && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeCocktail.name}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

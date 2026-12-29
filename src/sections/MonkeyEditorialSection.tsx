@@ -35,17 +35,18 @@ export const MonkeyEditorialSection: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative w-full p-2 sm:p-3 md:p-4 my-1 sm:my-2">
+    <section id="editorial-showcase" className="relative w-full py-2 sm:py-3">
+      <div className="palace-container">
       {/* 5-col / 7-col Inverted Asymmetrical Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-3 md:gap-4 min-h-[60vh] sm:min-h-[75vh] lg:h-[78vh]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:h-[clamp(520px,74vh,760px)]">
         
         {/* Left Column (5 cols): Patiyala Palace Lifestyle Editorial Shoot */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative lg:col-span-5 h-[38vh] sm:h-[55vh] lg:h-full min-h-[260px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#041235] group select-none shadow-2xl border border-[#CBD5E1]/40 flex flex-col justify-between p-4 sm:p-8"
+          transition={{ duration: 0.75 }}
+          className="relative lg:col-span-5 h-[56svh] sm:h-[60vh] lg:h-full min-h-[340px] max-h-[560px] lg:max-h-none rounded-2xl sm:rounded-3xl overflow-hidden bg-[#041235] group select-none shadow-2xl border border-[#CBD5E1]/35 flex flex-col justify-between p-5 sm:p-8"
         >
           {/* Background Image */}
           <img
@@ -73,7 +74,7 @@ export const MonkeyEditorialSection: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="relative lg:col-span-7 h-[50vh] sm:h-[65vh] lg:h-full min-h-[320px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#050811] group select-none shadow-2xl border border-[#CBD5E1]/30 flex flex-col justify-between p-4 sm:p-10 md:p-12"
+          className="relative lg:col-span-7 h-[58svh] sm:h-[62vh] lg:h-full min-h-[380px] max-h-[580px] lg:max-h-none rounded-2xl sm:rounded-3xl overflow-hidden bg-[#050811] group select-none shadow-2xl border border-[#CBD5E1]/30 flex flex-col justify-between p-5 sm:p-10 md:p-12"
         >
           {/* Layer 1: Full-bleed ambient extended video background (eliminates blank side bars) */}
           <video
@@ -114,9 +115,9 @@ export const MonkeyEditorialSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Balanced soft overlays for text readability without re-creating dark side bars */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/65 via-transparent to-[#020818]/35 pointer-events-none" />
-          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#020818]/45 via-transparent to-[#020818]/20 pointer-events-none" />
+          {/* Balanced soft overlays for text readability & seamless bottom edge */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050811]/90 via-transparent via-35% to-[#050811]/35 pointer-events-none" />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#050811]/45 via-transparent to-[#050811]/20 pointer-events-none" />
 
           {/* Top Eyebrow Tag */}
           <div className="relative z-10 flex items-center justify-between">
@@ -150,6 +151,7 @@ export const MonkeyEditorialSection: React.FC = () => {
           </div>
         </motion.div>
 
+      </div>
       </div>
     </section>
   );

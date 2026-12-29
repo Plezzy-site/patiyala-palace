@@ -77,10 +77,15 @@ function App() {
 
   const [isAgeVerified, setIsAgeVerified] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
-    return (
-      localStorage.getItem("patiala_age_verified") === "true" ||
-      (import.meta.env.DEV && new URLSearchParams(window.location.search).get("verified") === "true")
-    );
+    try {
+      return (
+        localStorage.getItem("patiala_age_verified") === "true" ||
+        (import.meta.env.DEV &&
+          new URLSearchParams(window.location.search).get("verified") === "true")
+      );
+    } catch {
+      return false;
+    }
   });
 
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -116,42 +121,53 @@ function App() {
     };
     window.addEventListener("popstate", handlePopState);
 
-    // Smooth scrolling with Lenis (Optimized for both Desktop and Mobile Touch)
-    const isTouch = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
+    // Smooth scrolling with Lenis (optimized for desktop, laptop, and mobile touch)
+    const isTouch =
+      typeof window !== "undefined" &&
+      ("ontouchstart" in window || navigator.maxTouchPoints > 0);
     const lenis = new Lenis({
-      duration: isTouch ? 0.9 : 1.1,
+      duration: isTouch ? 0.85 : 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.0, // Natural 1:1 finger track on mobile screens
+      touchMultiplier: 1.0,
     });
     lenisRef.current = lenis;
     (window as any).__lenis = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
 
     document.body.style.backgroundColor = "#030D26";
     document.body.style.color = "#ffffff";
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
+      gsap.ticker.remove(raf);
       (window as any).__lenis = null;
       lenis.destroy();
     };
   }, []);
 
   const handleAgeVerification = () => {
-    localStorage.setItem("patiala_age_verified", "true");
+    try {
+      localStorage.setItem("patiala_age_verified", "true");
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
     setIsAgeVerified(true);
   };
 
   const handleResetAgeGate = () => {
-    localStorage.removeItem("patiala_age_verified");
+    try {
+      localStorage.removeItem("patiala_age_verified");
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
     setIsAgeVerified(false);
   };
 
@@ -162,7 +178,11 @@ function App() {
     } else {
       window.history.pushState({}, "", `?page=${page}`);
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
   };
 
   if (COMING_SOON_ACTIVE) {
@@ -170,12 +190,11 @@ function App() {
   }
 
   return (
-    <div className="relative w-full min-h-screen bg-[#020818] text-white overflow-x-hidden selection:bg-[#CBD5E1] selection:text-black font-sans border-0 sm:border-[4px] md:border-[6px] lg:border-[8px] border-[#CBD5E1]/30">
-      
+    <div className="relative w-full min-h-screen bg-[#020818] text-white overflow-x-clip selection:bg-[#CBD5E1] selection:text-black font-sans">
       {/* Enlarged Dynamic Liquid Silk Background (Scroll-Driven Parallax) */}
       <DynamicSilkBackground />
 
-      {/* Luxury Custom Cursor */}
+      {/* Luxury Custom Cursor (desktop fine-pointer devices only) */}
       <CustomCursor />
 
       {/* 25+ Age Verification Gate */}
@@ -183,15 +202,18 @@ function App() {
         {!isAgeVerified && <AgeGate onVerify={handleAgeVerification} />}
       </AnimatePresence>
 
-      {/* Floating Monkey Shoulder Top Controls */}
+      {/* Responsive Floating Navigation Header */}
       <MonkeyHeader
+        currentPage={currentPage}
         onOpenMenu={() => setIsMenuOpen(true)}
         onNavigateHome={() => navigateTo("home")}
+        onNavigate={navigateTo}
       />
 
       {/* Slide-out Menu Overlay */}
       <MenuOverlay
         isOpen={isMenuOpen}
+        currentPage={currentPage}
         onClose={() => setIsMenuOpen(false)}
         onNavigate={(sectionId) => {
           if (sectionId === "find-us") navigateTo("find-us");
@@ -204,14 +226,14 @@ function App() {
 
       {/* Main Pages Flow */}
       {currentPage === "find-us" ? (
-        <main className="relative z-10 w-full pt-16">
+        <main className="relative z-10 w-full pt-16 sm:pt-20 lg:pt-24">
           <FindUsPage
             onBackToHome={() => navigateTo("home")}
             onExploreCocktails={() => navigateTo("cocktails")}
           />
         </main>
       ) : currentPage === "cocktails" ? (
-        <main className="relative z-10 w-full pt-16">
+        <main className="relative z-10 w-full pt-16 sm:pt-20 lg:pt-24">
           <OurCocktailsPage
             onBackToHome={() => navigateTo("home")}
             onNavigateToDecanter={() => navigateTo("home")}
@@ -236,40 +258,37 @@ function App() {
         </main>
       ) : (
         <main className="relative z-10 w-full flex flex-col">
-          
-          {/* 1. HERO SPLIT: THREE SINGLE MALTS. ONE BOLD BLEND. */}
+          {/* 1. HERO BANNER */}
           <MonkeyHeroSection />
 
-          {/* 2. EDITORIAL SPLIT: A NEW ERA OF INDIAN MALT. SMOOTH. RICH. VIBRANT. */}
+          {/* 2. EDITORIAL SPLIT: THE RITUAL & SENSORY ESSENCE */}
           <MonkeyEditorialSection />
 
-          {/* 3. BORN IN SPEYSIDE / OUR CRAFT */}
+          {/* 3. FROM THE ROOTS OF PATIALA / OUR CRAFT */}
           <MonkeyCraftSection onExploreCraft={() => navigateTo("story")} />
 
-          {/* 4. FIND YOUR NEXT FAVOURITE COCKTAIL (HORIZONTAL CAROUSEL) */}
+          {/* 4. PALACE COCKTAILS MOSAIC */}
           <MonkeyCocktailsCarousel onSeeAllRecipes={() => navigateTo("cocktails")} />
 
-          {/* 5. COLLABORATION & CULTURE: FRED AGAIN.. + STUDIO + SELECTS */}
+          {/* 5. PALACE SESSIONS */}
           <MonkeyCultureCollab onExploreSessions={() => navigateTo("sessions")} />
 
-          {/* 6. CONTINUOUS MARQUEE TICKER: THREE MONKEYS. THREE MALTS. */}
+          {/* 6. CONTINUOUS MARQUEE TICKER */}
           <MonkeyMarquee />
 
-          {/* 7. WHAT WE'RE TALKING ABOUT (NEWS & CULTURE GRID) */}
+          {/* 7. THE DISPATCHES (HERITAGE & CHRONICLES) */}
           <MonkeyNewsGrid />
 
-          {/* 8. JOIN CLUB MONKEY (FRIENDS ON RED LEATHER BOOTH) */}
+          {/* 8. THE ROYAL CIRCLE */}
           <MonkeyClubSection />
 
-          {/* 9. FOOTER WITH EMBOSSED WATERMARK & GLOWING NEON MONKEYS */}
+          {/* 9. FOOTER */}
           <MonkeyFooterSection
             onOpenAgeGate={handleResetAgeGate}
             onNavigateHome={() => navigateTo("home")}
           />
-
         </main>
       )}
-
     </div>
   );
 }

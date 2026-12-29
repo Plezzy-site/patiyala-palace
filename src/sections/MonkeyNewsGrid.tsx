@@ -131,47 +131,46 @@ export const MonkeyNewsGrid: React.FC = () => {
   const modalScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (selectedArticle) {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      (window as any).__lenis?.stop();
-      return () => {
-        document.body.style.overflow = prevOverflow;
-        (window as any).__lenis?.start();
-      };
-    }
+    if (!selectedArticle) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    (window as any).__lenis?.stop();
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedArticle(null);
+    };
+    window.addEventListener("keydown", handleKey);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      (window as any).__lenis?.start();
+      window.removeEventListener("keydown", handleKey);
+    };
   }, [selectedArticle]);
 
   return (
-    <section id="dispatches" className="relative w-full py-14 sm:py-20 md:py-24 px-3 sm:px-6 md:px-8 select-none">
-      <div className="relative max-w-7xl mx-auto z-10">
-        
+    <section id="dispatches" className="relative w-full py-12 sm:py-16 md:py-20 lg:py-24 select-none">
+      <div className="relative palace-container z-10">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8 sm:mb-12 border-b border-white/15 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12 border-b border-white/15 pb-6">
           <div>
-            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-[#CBD5E1]/80 block mb-1 drop-shadow">
-              HERITAGE & CHRONICLES
+            <span className="font-sans text-[10px] font-semibold tracking-[0.26em] uppercase text-[#CBD5E1]/80 block mb-1.5 drop-shadow">
+              Heritage & Chronicles
             </span>
-            <h2 className="font-serif font-normal text-3xl sm:text-5xl md:text-6xl text-white tracking-tight leading-none drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
+            <h2 className="font-serif font-normal text-[clamp(2.25rem,5.5vw,4.5rem)] text-white tracking-tight leading-none drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
               The Dispatches
             </h2>
           </div>
 
-          <a
-            href="#dispatches"
-            onClick={(e) => {
-              e.preventDefault();
-              setSelectedArticle(HISTORICAL_DISPATCHES[0]);
-            }}
-            className="group inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#E2E8F0] hover:text-white transition-colors cursor-pointer px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-[#CBD5E1]/40 shadow-lg hover:border-white"
+          <button
+            onClick={() => setSelectedArticle(HISTORICAL_DISPATCHES[0])}
+            className="self-start sm:self-auto group inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#E2E8F0] hover:text-[#020818] hover:bg-[#E2E8F0] transition-all cursor-pointer px-5 py-2.5 rounded-full bg-black/55 backdrop-blur-md border border-[#CBD5E1]/40 shadow-lg"
           >
-            <span className="border-b border-[#CBD5E1]/60 group-hover:border-white pb-0.5">
-              Archive
-            </span>
-            <span className="text-base font-bold group-hover:translate-x-1 transition-transform">
+            <span>Archive</span>
+            <span className="text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               ↗
             </span>
-          </a>
+          </button>
         </div>
 
         {/* 3-Card Grid */}
@@ -307,6 +306,9 @@ export const MonkeyNewsGrid: React.FC = () => {
       <AnimatePresence>
         {selectedArticle && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedArticle.title}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -326,18 +328,18 @@ export const MonkeyNewsGrid: React.FC = () => {
                   modalScrollRef.current.scrollTop += e.deltaY;
                 }
               }}
-              className="relative w-full max-w-4xl bg-[#030d24] text-white rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#CBD5E1]/50 shadow-2xl max-h-[92vh] flex flex-col my-auto"
+              className="relative w-full max-w-4xl bg-[#030d24] text-white rounded-2xl sm:rounded-3xl overflow-hidden border border-[#CBD5E1]/50 shadow-2xl max-h-[92svh] flex flex-col my-auto"
             >
               {/* Sticky Top Header Bar */}
               <div className="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-white/10 bg-[#030d24]/95 backdrop-blur-md z-30 flex-shrink-0">
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <span className="px-3 py-1 rounded-full text-[9px] font-mono tracking-widest uppercase bg-[#E2E8F0] text-[#020818] font-bold">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-sans tracking-[0.18em] uppercase bg-[#E2E8F0] text-[#020818] font-bold">
                     {selectedArticle.tag}
                   </span>
-                  <span className="font-mono text-[10px] text-[#CBD5E1]/80 tracking-widest uppercase">
+                  <span className="font-sans text-[11px] text-[#CBD5E1]/80 tracking-[0.14em] uppercase">
                     {selectedArticle.readTime}
                   </span>
-                  <span className="hidden sm:inline font-mono text-[10px] text-[#CBD5E1]/50 tracking-widest uppercase">
+                  <span className="hidden sm:inline font-sans text-[11px] text-[#CBD5E1]/55 tracking-[0.14em] uppercase">
                     • {selectedArticle.date}
                   </span>
                 </div>
@@ -359,13 +361,13 @@ export const MonkeyNewsGrid: React.FC = () => {
               >
                 {/* Article Header */}
                 <div className="space-y-3">
-                  <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.25em] text-[#CBD5E1]/70 uppercase block">
+                  <span className="font-sans text-[10px] font-semibold tracking-[0.25em] text-[#CBD5E1]/75 uppercase block">
                     {selectedArticle.category}
                   </span>
                   <h2 className="font-serif font-normal text-2xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
                     {selectedArticle.title}
                   </h2>
-                  <p className="font-serif italic text-base sm:text-xl text-[#E2E8F0] leading-relaxed border-l-2 border-[#CBD5E1] pl-4 pt-1">
+                  <p className="font-serif italic text-base sm:text-xl text-[#E2E8F0] leading-relaxed border-l-2 border-[#CBD5E1] pl-4 pt-1 max-w-[68ch]">
                     {selectedArticle.subtitle}
                   </p>
                 </div>
@@ -375,26 +377,26 @@ export const MonkeyNewsGrid: React.FC = () => {
                   <img
                     src={selectedArticle.image}
                     alt={selectedArticle.title}
-                    className="w-full h-auto max-h-[70vh] object-contain sm:object-cover mx-auto"
+                    className="w-full h-auto max-h-[65vh] object-contain mx-auto"
                   />
                 </div>
 
                 {/* Article Text Sections */}
                 {selectedArticle.content.map((section, idx) => (
-                  <div key={idx} className="space-y-4">
+                  <div key={idx} className="space-y-4 max-w-[68ch]">
                     <h4 className="font-serif font-normal text-xl sm:text-2xl text-white tracking-wide border-b border-white/10 pb-2">
                       {section.heading}
                     </h4>
 
                     {section.paragraphs.map((p, pIdx) => (
-                      <p key={pIdx} className="font-serif font-light text-sm sm:text-base text-[#CBD5E1]/90 leading-relaxed">
+                      <p key={pIdx} className="font-sans font-light text-sm sm:text-base text-[#CBD5E1]/90 leading-relaxed">
                         {p}
                       </p>
                     ))}
 
                     {section.quote && (
                       <div className="my-6 p-5 sm:p-6 rounded-xl bg-black/40 border border-[#CBD5E1]/30 text-center">
-                        <p className="font-serif italic text-base sm:text-lg text-[#E2E8F0]">
+                        <p className="font-serif italic text-lg sm:text-xl text-[#E2E8F0]">
                           "{section.quote}"
                         </p>
                       </div>

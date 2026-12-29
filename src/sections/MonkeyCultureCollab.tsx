@@ -7,43 +7,45 @@ interface Props {
 
 export const MonkeyCultureCollab: React.FC<Props> = ({ onExploreSessions }) => {
   return (
-    <section className="relative w-full p-2 sm:p-3 md:p-4 my-2 sm:my-4 flex flex-col gap-2 sm:gap-3 md:gap-4 select-none">
-      
-      {/* Top Large Feature: Fred Again Collab */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="relative w-full h-[48vh] sm:h-[70vh] md:h-[80vh] min-h-[320px] rounded-2xl sm:rounded-3xl overflow-hidden bg-black group shadow-2xl"
-      >
-        <img
-          src="/assets/editorial/patiyala_sessions_live.jpg"
-          alt="Patiyala Palace Sessions - Modern Indian Artistry and Royal Culture"
-          className="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
-        />
+    <section className="relative w-full py-2 sm:py-3 select-none">
+      <div className="palace-container">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.75 }}
+          className="relative w-full h-[54svh] sm:h-[68vh] lg:h-[clamp(500px,72vh,760px)] min-h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden bg-black group shadow-2xl border border-[#CBD5E1]/25 flex flex-col justify-end sm:justify-start p-4 sm:p-8 lg:p-12"
+        >
+          <img
+            src="/assets/editorial/patiyala_sessions_live.jpg"
+            alt="Patiyala Palace Sessions - Modern Indian Artistry and Royal Culture"
+            className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+          />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/25 pointer-events-none" />
 
-        {/* Floating Top-Left Card */}
-        <div className="absolute top-4 left-4 sm:top-10 sm:left-10 z-10 max-w-[calc(100%-2rem)] sm:max-w-md">
-          <div 
+          {/* Floating Interactive Card (bottom on mobile for thumb reach, top-left on desktop) */}
+          <button
             onClick={onExploreSessions}
-            className="p-3.5 sm:p-6 rounded-xl sm:rounded-3xl bg-[#061b4c]/95 backdrop-blur-md text-white shadow-2xl border border-[#CBD5E1]/40 group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+            className="relative z-10 w-full sm:w-auto sm:max-w-sm p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#061b4c]/90 hover:bg-[#061b4c] backdrop-blur-xl text-white text-left shadow-2xl border border-[#CBD5E1]/40 hover:border-[#E2E8F0] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer group/card"
           >
-            <div className="flex items-center justify-between gap-3 mb-1">
-              <h3 className="font-serif font-normal text-lg sm:text-2xl text-white tracking-wide">
-                Palace Sessions
-              </h3>
-              <span className="text-base sm:text-lg text-[#CBD5E1] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+            <div className="flex items-center justify-between gap-4 mb-1.5">
+              <span className="font-sans text-[10px] font-semibold tracking-[0.26em] text-[#CBD5E1]/80 uppercase">
+                Live Culture
+              </span>
+              <span className="w-8 h-8 rounded-full bg-white/10 group-hover/card:bg-[#E2E8F0] group-hover/card:text-[#020818] flex items-center justify-center text-sm transition-all">
+                ↗
+              </span>
             </div>
-            <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.2em] text-[#CBD5E1]/80 uppercase">
-              Acoustic Ghazals & Indian Malt
+            <h3 className="font-serif font-normal text-2xl sm:text-3xl text-white tracking-wide leading-tight">
+              Palace Sessions
+            </h3>
+            <p className="font-sans text-xs text-[#CBD5E1]/85 mt-1.5">
+              Acoustic Ghazals, vinyl nights & Indian crafted malt
             </p>
-          </div>
-        </div>
-      </motion.div>
-
+          </button>
+        </motion.div>
+      </div>
     </section>
   );
 };
