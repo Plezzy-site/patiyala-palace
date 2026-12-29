@@ -19,7 +19,7 @@ export const MonkeyHeroSection: React.FC = () => {
           <img
             src="/assets/product/patiyala_hero_bottle_cinematic.jpg"
             alt="Patiyala Palace Indian Crafted Malt Whisky"
-            className="w-full h-full object-cover object-center sm:object-[center_55%] scale-100 sm:scale-120 md:scale-125 transition-transform duration-1000 ease-out group-hover:scale-[1.03] sm:group-hover:scale-[1.28]"
+            className="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
           />
         </picture>
 
