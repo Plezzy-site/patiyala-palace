@@ -1,7 +1,39 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
 export const MonkeyEditorialSection: React.FC = () => {
+  const mainVideoRef = useRef<HTMLVideoElement | null>(null);
+  const ambientVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const main = mainVideoRef.current;
+    const ambient = ambientVideoRef.current;
+    if (!main || !ambient) return;
+
+    const syncTime = () => {
+      if (Math.abs(ambient.currentTime - main.currentTime) > 0.15) {
+        ambient.currentTime = main.currentTime;
+      }
+    };
+    const handlePlay = () => {
+      syncTime();
+      ambient.play().catch(() => {});
+    };
+    const handlePause = () => ambient.pause();
+
+    main.addEventListener("timeupdate", syncTime);
+    main.addEventListener("play", handlePlay);
+    main.addEventListener("pause", handlePause);
+    main.addEventListener("seeked", syncTime);
+
+    return () => {
+      main.removeEventListener("timeupdate", syncTime);
+      main.removeEventListener("play", handlePlay);
+      main.removeEventListener("pause", handlePause);
+      main.removeEventListener("seeked", syncTime);
+    };
+  }, []);
+
   return (
     <section className="relative w-full p-2 sm:p-3 md:p-4 my-1 sm:my-2">
       {/* 5-col / 7-col Inverted Asymmetrical Grid */}
@@ -41,23 +73,50 @@ export const MonkeyEditorialSection: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="relative lg:col-span-7 h-[50vh] sm:h-[65vh] lg:h-full min-h-[320px] rounded-2xl sm:rounded-3xl overflow-hidden bg-black group select-none shadow-2xl border border-[#CBD5E1]/30 flex flex-col justify-between p-4 sm:p-10 md:p-12"
+          className="relative lg:col-span-7 h-[50vh] sm:h-[65vh] lg:h-full min-h-[320px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#050811] group select-none shadow-2xl border border-[#CBD5E1]/30 flex flex-col justify-between p-4 sm:p-10 md:p-12"
         >
-          {/* Background Video (uncropped full frame) */}
+          {/* Layer 1: Full-bleed ambient extended video background (eliminates blank side bars) */}
           <video
+            ref={ambientVideoRef}
             autoPlay
             loop
             muted
             playsInline
-            preload="metadata"
-            className="absolute inset-0 w-full h-full object-contain object-center"
+            preload="auto"
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center scale-125 blur-3xl opacity-85 brightness-110 saturate-125 pointer-events-none"
           >
             <source src="/assets/video/C0205_1.mp4" type="video/mp4" />
           </video>
 
-          {/* Subtle edge overlays for text readability without hiding the video */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/85 via-transparent to-black/45 pointer-events-none" />
-          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#020818]/85 via-black/15 to-transparent pointer-events-none" />
+          {/* Layer 2: Crisp uncropped foreground video with seamless feathered side edges */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              className="relative h-full aspect-[9/16] max-w-full max-h-full"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%)",
+              }}
+            >
+              <video
+                ref={mainVideoRef}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-contain object-center"
+              >
+                <source src="/assets/video/C0205_1.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+
+          {/* Balanced soft overlays for text readability without re-creating dark side bars */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/65 via-transparent to-[#020818]/35 pointer-events-none" />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#020818]/45 via-transparent to-[#020818]/20 pointer-events-none" />
 
           {/* Top Eyebrow Tag */}
           <div className="relative z-10 flex items-center justify-between">
