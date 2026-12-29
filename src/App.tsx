@@ -30,7 +30,7 @@ import { FindUsPage } from "./sections/FindUsPage";
 import { ComingSoonPage } from "./components/ComingSoonPage";
 
 // Global launch gate: set to true to display the luxury Coming Soon page to all visitors
-const COMING_SOON_ACTIVE = true;
+const COMING_SOON_ACTIVE = false;
 
 gsap.registerPlugin(ScrollTrigger);
 
