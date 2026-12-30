@@ -47,6 +47,18 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Harmonious line breaks across mobile, laptop, and PC */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 @media (max-width: 767px) {
   body {
     background-color: var(--palace-navy);

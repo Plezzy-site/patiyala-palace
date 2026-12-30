@@ -395,11 +395,11 @@ export const MonkeyNewsGrid: React.FC = () => {
                     ))}
 
                     {section.quote && (
-                      <div className="my-6 p-5 sm:p-6 rounded-xl bg-black/40 border border-[#CBD5E1]/30 text-center">
-                        <p className="font-serif italic text-lg sm:text-xl text-[#E2E8F0]">
+                      <blockquote className="my-6 px-5 sm:px-6 py-4 sm:py-5 rounded-r-xl bg-black/40 border-l-2 border-[#CBD5E1]/70 text-left">
+                        <p className="font-serif italic text-lg sm:text-xl text-[#E2E8F0] leading-relaxed">
                           "{section.quote}"
                         </p>
-                      </div>
+                      </blockquote>
                     )}
                   </div>
                 ))}

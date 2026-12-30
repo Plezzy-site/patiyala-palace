@@ -211,7 +211,7 @@ export const OurCocktailsPage = ({
           ======================================================== */}
       <section data-type="social-grid" className="relative w-full bg-transparent pt-16 pb-20 border-t border-[#62A4C6]/20">
         <div className="relative mx-auto w-full max-w-screen-2xl px-6 sm:px-12 lg:px-20">
-          <div className="topline mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="topline mb-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6 text-left">
             <div>
               <h2 className="font-serif text-5xl sm:text-7xl md:text-8xl text-white tracking-tight uppercase">
                 Follow Us
@@ -356,8 +356,8 @@ export const OurCocktailsPage = ({
                     </p>
 
                     {/* Quick Specs */}
-                    <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-[#CBD5E1]/20">
-                      <div className="bg-[#092F5C]/50 p-3 rounded-xl border border-[#CBD5E1]/20 flex items-center gap-2.5">
+                    <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[#CBD5E1]/20 items-stretch">
+                      <div className="bg-[#092F5C]/50 p-3 rounded-xl border border-[#CBD5E1]/20 flex items-start gap-2.5 text-left">
                         {selectedRecipe.vectorIcon && (
                           <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center bg-[#092F5C] rounded-lg p-1 border border-[#CBD5E1]/25">
                             <img
@@ -371,24 +371,24 @@ export const OurCocktailsPage = ({
                           <span className="text-[10px] uppercase tracking-widest text-white/60 block">
                             Glassware
                           </span>
-                          <span className="text-xs font-semibold text-white truncate block">
+                          <span className="text-xs font-semibold text-white leading-snug block">
                             {selectedRecipe.glassware}
                           </span>
                         </div>
                       </div>
-                      <div className="bg-white/10 p-3 rounded-xl border border-white/10">
+                      <div className="bg-white/10 p-3 rounded-xl border border-white/10 text-left">
                         <span className="text-[10px] uppercase tracking-widest text-white/60 block">
                           Ice
                         </span>
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-xs font-semibold text-white leading-snug block">
                           {selectedRecipe.ice}
                         </span>
                       </div>
-                      <div className="bg-white/10 p-3 rounded-xl border border-white/10 col-span-2 sm:col-span-1">
+                      <div className="bg-white/10 p-3 rounded-xl border border-white/10 text-left">
                         <span className="text-[10px] uppercase tracking-widest text-white/60 block">
                           Garnish
                         </span>
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-xs font-semibold text-white leading-snug block">
                           {selectedRecipe.garnish}
                         </span>
                       </div>

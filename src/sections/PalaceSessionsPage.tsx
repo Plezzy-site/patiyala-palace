@@ -268,16 +268,16 @@ export const PalaceSessionsPage: React.FC<Props> = ({
         {/* ========================================================
             1. TOP HERO BREADCRUMB & INTRO
         ======================================================== */}
-        <div className="flex items-center justify-between border-b border-[#CBD5E1]/20 pb-6 mb-8 sm:mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#CBD5E1]/20 pb-6 mb-8 sm:mb-12">
           <button
             onClick={onBackToHome}
-            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 hover:bg-[#CBD5E1] hover:text-black border border-[#CBD5E1]/40 text-[#E2E8F0] font-mono text-xs uppercase tracking-widest transition-all duration-300 cursor-pointer shadow-lg"
+            className="self-start sm:self-auto group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 hover:bg-[#CBD5E1] hover:text-black border border-[#CBD5E1]/40 text-[#E2E8F0] font-mono text-xs uppercase tracking-widest transition-all duration-300 cursor-pointer shadow-lg"
           >
             <span className="group-hover:-translate-x-1 transition-transform">←</span>
             <span>RETURN TO PALACE HOME</span>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <span className={`w-2.5 h-2.5 rounded-full ${isPlaying ? "bg-[#E2E8F0] animate-pulse shadow-[0_0_12px_#E2E8F0]" : "bg-white/40"}`} />
             <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#E2E8F0] font-bold">
               {isPlaying ? "PLAYING IN PALACE" : "PAUSED"}
@@ -286,7 +286,7 @@ export const PalaceSessionsPage: React.FC<Props> = ({
         </div>
 
         {/* Hero Title Section */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 px-2">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-[#CBD5E1]/50 backdrop-blur-md mb-4 shadow-xl">
             <span className="font-serif text-[11px] font-bold tracking-[0.3em] uppercase text-[#E2E8F0]">
               ROYAL MEHFIL • GHAZAL SESSIONS
@@ -314,24 +314,24 @@ export const PalaceSessionsPage: React.FC<Props> = ({
           <div className="relative rounded-3xl overflow-hidden bg-[#030d24] border-2 border-[#CBD5E1]/50 shadow-[0_25px_80px_rgba(0,0,0,0.9)] p-3 sm:p-5 md:p-6 backdrop-blur-xl">
             
             {/* Top Player Header Bar */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 px-2">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#061b4c] border border-[#CBD5E1]/60 flex items-center justify-center shadow-lg">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 px-2 text-left">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 flex-shrink-0 rounded-full bg-[#061b4c] border border-[#CBD5E1]/60 flex items-center justify-center shadow-lg">
                   <span className={`text-sm font-bold ${isPlaying ? "text-[#E2E8F0] animate-spin" : "text-white/60"}`}>
                     💿
                   </span>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#CBD5E1] block">
                     NOW PLAYING IN PALACE SESSIONS
                   </span>
-                  <h3 className="font-serif font-bold text-base sm:text-lg text-white">
+                  <h3 className="font-serif font-bold text-base sm:text-lg text-white leading-snug">
                     {activeTrack.title} <span className="text-[#E2E8F0]/90 font-normal">({activeTrack.hindiTitle})</span>
                   </h3>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={`https://www.youtube.com/watch?v=${activeTrack.youtubeId}`}
                   target="_blank"

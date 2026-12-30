@@ -44,7 +44,7 @@ export const MonkeyHeader: React.FC<Props> = ({
         scrolled ? "py-2 sm:py-2.5" : "py-2.5 sm:py-3.5 md:py-4"
       }`}
     >
-      <div className="w-full max-w-[1680px] mx-auto px-2.5 sm:px-4 md:px-5 lg:px-6 flex items-center justify-between gap-2">
+      <div className="relative w-full max-w-[1680px] mx-auto px-2.5 sm:px-4 md:px-5 lg:px-6 flex items-center justify-between gap-2">
         {/* Left: Brand Pill + Mobile/Tablet Hamburger */}
         <div className="flex items-center gap-2 sm:gap-2.5 pointer-events-auto">
           <button
@@ -82,10 +82,10 @@ export const MonkeyHeader: React.FC<Props> = ({
           </button>
         </div>
 
-        {/* Center: Refined Glass Navigation Bar (Laptop & PC) */}
+        {/* Center: Refined Glass Navigation Bar (true centered on Laptop & PC) */}
         <nav
           aria-label="Primary Navigation"
-          className={`hidden lg:flex pointer-events-auto items-center gap-1 p-1 rounded-full border backdrop-blur-xl shadow-2xl transition-all duration-300 ${
+          className={`hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 pointer-events-auto items-center gap-1 p-1 rounded-full border backdrop-blur-xl shadow-2xl transition-all duration-300 ${
             scrolled
               ? "bg-[#020818]/90 border-[#CBD5E1]/45"
               : "bg-black/65 border-[#CBD5E1]/30"

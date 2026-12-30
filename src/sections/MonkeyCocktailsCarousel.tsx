@@ -526,18 +526,18 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
                 </div>
 
                 {/* Bottom Action */}
-                <div className="pt-4 flex items-center justify-between border-t border-white/10">
-                  <span className="font-mono text-[10px] text-white/50 uppercase tracking-widest">
-                    PATIYALA PALACE • INDIAN CRAFTED MALT
+                <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10">
+                  <span className="font-sans text-[10px] text-white/55 uppercase tracking-[0.2em] text-left">
+                    Patiyala Palace • Indian Crafted Malt
                   </span>
                   <button
                     onClick={() => {
                       setActiveCocktail(null);
                       onSeeAllRecipes();
                     }}
-                    className="px-6 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#CBD5E1] hover:bg-[#E2E8F0] text-black transition-all cursor-pointer shadow-lg"
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs font-sans font-bold uppercase tracking-[0.16em] bg-[#E2E8F0] hover:bg-white text-[#020818] transition-all cursor-pointer shadow-lg text-center"
                   >
-                    SEE ALL RECIPES ↗
+                    See All Recipes ↗
                   </button>
                 </div>
 

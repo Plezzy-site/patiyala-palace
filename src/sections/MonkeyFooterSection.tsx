@@ -119,7 +119,7 @@ export const MonkeyFooterSection: React.FC<Props> = ({
             </div>
 
             {/* Bottom Compliance & Copyright */}
-            <div className="relative z-10 pt-6 sm:pt-8 border-t border-white/15 mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 text-[11px] font-sans text-white/65">
+            <div className="relative z-10 pt-6 sm:pt-8 border-t border-white/15 mt-8 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 sm:gap-6 text-[11px] font-sans text-white/65">
               {/* Social Links */}
               <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                 {[

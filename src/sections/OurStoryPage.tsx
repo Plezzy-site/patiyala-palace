@@ -220,7 +220,7 @@ export const OurStoryPage: React.FC<Props> = ({
         </div>
 
         {/* Scroll Indicator */}
-        <div className="max-w-7xl mx-auto w-full pt-8 flex items-center justify-between text-xs font-mono text-white/50 border-t border-white/10">
+        <div className="max-w-7xl mx-auto w-full pt-6 sm:pt-8 mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono text-white/55 border-t border-white/10">
           <span>01 / 04 THE SOVEREIGN CHRONICLE</span>
           <button
             onClick={() => scrollToChapter("legendary-measure")}

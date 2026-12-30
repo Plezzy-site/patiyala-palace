@@ -207,24 +207,24 @@ export const FindUsPage: React.FC<Props> = ({
                   📍
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-emerald-300 font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-emerald-300 font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30">
                       Closest Outlet To You
                     </span>
                     <span className="font-mono text-[11px] sm:text-xs text-white font-bold">
                       {formatDistance(nearestOutlet.distanceKm)}
                     </span>
                   </div>
-                  <h4 className="font-serif font-bold text-sm sm:text-lg text-white mt-0.5">
+                  <h4 className="font-serif font-bold text-sm sm:text-lg text-white mt-0.5 text-left">
                     {nearestOutlet.name}
                   </h4>
-                  <p className="font-sans text-[11px] sm:text-xs text-white/70">
+                  <p className="font-sans text-[11px] sm:text-xs text-white/75 text-left">
                     {nearestOutlet.landmark} • {nearestOutlet.address}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex items-center gap-2 w-full sm:w-auto flex-shrink-0">
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                     nearestOutlet.name + " " + nearestOutlet.address
@@ -251,7 +251,7 @@ export const FindUsPage: React.FC<Props> = ({
           {/* Location Checker Card */}
           <div className="p-4 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-[#041235]/90 border border-[#CBD5E1]/30 backdrop-blur-2xl shadow-2xl">
             
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6 text-left">
               <div>
                 <span className="font-mono text-[9px] sm:text-xs uppercase tracking-[0.25em] text-[#CBD5E1] block">
                   AVAILABILITY VERIFICATION
@@ -371,7 +371,7 @@ export const FindUsPage: React.FC<Props> = ({
                   /* ========================================================
                       MATCH FOUND: AVAILABLE!
                       ======================================================== */
-                  <div className="p-4 sm:p-8 rounded-xl sm:rounded-3xl bg-emerald-950/40 border-2 border-emerald-500/50 backdrop-blur-2xl shadow-[0_20px_50px_rgba(16,185,129,0.15)] text-white">
+                  <div className="p-4 sm:p-8 rounded-xl sm:rounded-3xl bg-emerald-950/40 border-2 border-emerald-500/50 backdrop-blur-2xl shadow-[0_20px_50px_rgba(16,185,129,0.15)] text-white text-left">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 border-b border-emerald-500/30 pb-3 sm:pb-4 mb-4 sm:mb-6">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl sm:text-2xl flex-shrink-0">
@@ -387,7 +387,7 @@ export const FindUsPage: React.FC<Props> = ({
                         </div>
                       </div>
 
-                      <span className="font-mono text-xs text-emerald-200">
+                      <span className="font-mono text-xs text-emerald-200 flex-shrink-0">
                         {searchResult.outlets.length} Authorised Location{searchResult.outlets.length > 1 ? "s" : ""} Available
                       </span>
                     </div>
@@ -404,18 +404,18 @@ export const FindUsPage: React.FC<Props> = ({
                           className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-black/60 border border-emerald-500/30 flex flex-col justify-between hover:border-emerald-400 transition-colors"
                         >
                           <div>
-                            <div className="flex items-center justify-between text-xs mb-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
                               <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-emerald-300 font-bold">
                                 {outlet.zone}
                               </span>
                               <div className="flex items-center gap-2">
                                 {idx === 0 && (
-                                  <span className="font-mono text-[8px] sm:text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 font-bold">
+                                  <span className="font-mono text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 font-bold">
                                     ★ Top Match
                                   </span>
                                 )}
                                 {formatDistance(outlet.distanceKm) && (
-                                  <span className="font-mono text-[9px] sm:text-[10px] text-emerald-300 font-bold">
+                                  <span className="font-mono text-[10px] text-emerald-300 font-bold">
                                     📍 {formatDistance(outlet.distanceKm)}
                                   </span>
                                 )}
