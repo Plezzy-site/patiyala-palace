@@ -52,7 +52,7 @@ export const MonkeyEditorialSection: React.FC = () => {
           <img
             src="/assets/product/patiyala_lifestyle_shoot.jpg"
             alt="Patiyala Palace Crafted Indian Malt Whisky Lifestyle"
-            className="absolute inset-0 w-full h-full object-cover object-top sm:object-center transition-transform duration-1000 ease-out group-hover:scale-105"
+            className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
           />
 
           {/* Vignette Gradients */}
