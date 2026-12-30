@@ -1,7 +1,7 @@
 import React from "react";
 
 export const MonkeyMarquee: React.FC = () => {
-  const text = "PATIYALA PALACE • INDIAN CRAFTED MALT • ";
+  const text = "PATIYALA PALACE • INDIAN CRAFTED MALT WHISKY • ";
   const fullText = text.repeat(8);
 
   return (
