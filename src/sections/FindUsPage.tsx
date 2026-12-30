@@ -167,13 +167,6 @@ export const FindUsPage: React.FC<Props> = ({
           </div>
 
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-[#CBD5E1]/40 mb-3 sm:mb-4 shadow-lg">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E2E8F0] animate-pulse" />
-              <span className="font-mono text-[8px] sm:text-[10px] tracking-[0.25em] uppercase text-[#E2E8F0]">
-                OFFICIAL DISTRIBUTION NETWORK
-              </span>
-            </div>
-
             <h1 className="font-serif font-normal text-3xl sm:text-5xl md:text-7xl lg:text-8xl tracking-tight leading-none text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
               Locate The <br className="hidden sm:inline" />
               <span className="italic font-light text-[#E2E8F0] drop-shadow-[0_0_35px_rgba(226,232,240,0.35)]">

@@ -192,10 +192,6 @@ export const MonkeyNewsGrid: React.FC = () => {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 pointer-events-none" />
-              
-              <div className="absolute bottom-4 left-4 bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-full text-white font-mono text-[9px] sm:text-[10px] tracking-widest uppercase border border-white/20 shadow-md">
-                {HISTORICAL_DISPATCHES[0].tag} • {HISTORICAL_DISPATCHES[0].readTime}
-              </div>
 
               <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#E2E8F0] text-[#020818] flex items-center justify-center font-bold text-base shadow-lg group-hover:scale-110 transition-transform">
                 ↗
@@ -234,10 +230,6 @@ export const MonkeyNewsGrid: React.FC = () => {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 pointer-events-none" />
-                
-                <div className="absolute bottom-4 left-4 bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-full text-white font-mono text-[9px] tracking-widest uppercase border border-white/20 shadow-md">
-                  {HISTORICAL_DISPATCHES[1].tag}
-                </div>
 
                 <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#E2E8F0] text-[#020818] flex items-center justify-center font-bold text-xs shadow-lg group-hover:scale-110 transition-transform">
                   ↗
@@ -273,10 +265,6 @@ export const MonkeyNewsGrid: React.FC = () => {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 pointer-events-none" />
-                
-                <div className="absolute bottom-4 left-4 bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-full text-white font-mono text-[9px] tracking-widest uppercase border border-white/20 shadow-md">
-                  {HISTORICAL_DISPATCHES[2].tag}
-                </div>
 
                 <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#E2E8F0] text-[#020818] flex items-center justify-center font-bold text-xs shadow-lg group-hover:scale-110 transition-transform">
                   ↗
@@ -333,11 +321,11 @@ export const MonkeyNewsGrid: React.FC = () => {
               {/* Sticky Top Header Bar */}
               <div className="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-white/10 bg-[#030d24]/95 backdrop-blur-md z-30 flex-shrink-0">
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-sans tracking-[0.18em] uppercase bg-[#E2E8F0] text-[#020818] font-bold">
+                  <span className="text-[10px] font-sans tracking-[0.2em] uppercase text-[#E2E8F0] font-bold">
                     {selectedArticle.tag}
                   </span>
                   <span className="font-sans text-[11px] text-[#CBD5E1]/80 tracking-[0.14em] uppercase">
-                    {selectedArticle.readTime}
+                    • {selectedArticle.readTime}
                   </span>
                   <span className="hidden sm:inline font-sans text-[11px] text-[#CBD5E1]/55 tracking-[0.14em] uppercase">
                     • {selectedArticle.date}

@@ -163,11 +163,6 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
             1. SECTION TITLE (LUXURY EDITORIAL SERIF)
         ======================================================== */}
         <div className="text-center mb-8 sm:mb-12 md:mb-14 select-none relative z-10">
-          <div className="palace-eyebrow mb-3.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E2E8F0]" />
-            <span>PALACE MIXOLOGY</span>
-          </div>
-
           <h2 className="font-serif font-normal text-[clamp(2.5rem,7vw,5.75rem)] text-white tracking-[-0.01em] leading-none drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
             Palace <span className="italic font-light text-[#E2E8F0]">Cocktails</span>
           </h2>
@@ -449,16 +444,6 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
 
                 {/* Cocktail Title */}
                 <div className="absolute bottom-3 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 z-10">
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
-                    {activeCocktail.tags.map((tag, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2 sm:px-2.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-mono font-bold uppercase tracking-wider bg-black/60 text-[#E2E8F0] border border-[#CBD5E1]/40"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                   <h3 className="font-serif font-black text-xl sm:text-3xl uppercase tracking-wider text-white">
                     {activeCocktail.name}
                   </h3>

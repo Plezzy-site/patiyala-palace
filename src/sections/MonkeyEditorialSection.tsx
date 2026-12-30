@@ -58,14 +58,6 @@ export const MonkeyEditorialSection: React.FC = () => {
           {/* Vignette Gradients */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/95 via-black/30 to-[#020818]/50 pointer-events-none" />
 
-          {/* Top Pill Badge */}
-          <div className="relative z-10 w-full flex items-center justify-between">
-            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-[#E2E8F0] bg-black/70 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-[#CBD5E1]/40 shadow-lg">
-              THE RITUAL
-            </span>
-            <div className="w-2 h-2 rounded-full bg-[#E2E8F0] shadow-[0_0_10px_#E2E8F0]" />
-          </div>
-
         </motion.div>
 
         {/* Right Column (7 cols): Cinematic Video & The 3 Sensory Pillars */}
@@ -119,14 +111,8 @@ export const MonkeyEditorialSection: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#050811]/90 via-transparent via-35% to-[#050811]/35 pointer-events-none" />
           <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#050811]/45 via-transparent to-[#050811]/20 pointer-events-none" />
 
-          {/* Top Eyebrow Tag */}
-          <div className="relative z-10 flex items-center justify-between">
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-[#CBD5E1]/30 text-[#E2E8F0]">
-              <span className="font-mono text-[8px] sm:text-[10px] tracking-[0.25em] uppercase">
-                SENSORY ESSENCE
-              </span>
-            </div>
-          </div>
+          {/* Top spacer so overlaid headline stays vertically balanced */}
+          <div className="h-1" aria-hidden="true" />
 
           {/* Overlaid Editorial Headline */}
           <div className="relative z-10 max-w-xl my-auto py-4 sm:py-8">

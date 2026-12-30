@@ -127,19 +127,6 @@ export const OurStoryPage: React.FC<Props> = ({
           
           {/* Left Column (7 cols): Royal Manifesto */}
           <div className="lg:col-span-7 flex flex-col items-start">
-            
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/60 border border-[#CBD5E1]/40 backdrop-blur-md mb-4 sm:mb-6"
-            >
-              <span className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span className="font-mono text-[9px] sm:text-xs font-bold tracking-[0.2em] sm:tracking-[0.25em] text-[#E2E8F0] uppercase">
-                THE ROYAL HERITAGE CHRONICLE
-              </span>
-            </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -261,11 +248,6 @@ export const OurStoryPage: React.FC<Props> = ({
                   className="w-full h-[380px] sm:h-[460px] md:h-[520px] lg:h-[600px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20" />
-                
-                {/* Visual Measure Callout */}
-                <div className="absolute top-4 sm:top-6 left-4 sm:left-6 px-3.5 sm:px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-[#E2E8F0] font-bold">
-                  The Four-Finger Measure
-                </div>
 
                 <div className="absolute bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-6 p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-black/80 backdrop-blur-md border border-[#CBD5E1]/30">
                   <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-amber-300 block font-bold mb-1">
@@ -281,11 +263,9 @@ export const OurStoryPage: React.FC<Props> = ({
             {/* Right Content Column */}
             <div className="lg:col-span-7 flex flex-col items-start">
               
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/15 mb-3 sm:mb-4">
-                <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-[#CBD5E1] uppercase">
-                  CHAPTER 01
-                </span>
-              </div>
+              <span className="font-mono text-[10px] sm:text-xs font-bold tracking-[0.28em] text-[#CBD5E1] uppercase mb-2 sm:mb-3 block">
+                CHAPTER 01
+              </span>
 
               <h2 className="font-serif font-normal text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
                 The Legendary Measure
@@ -384,9 +364,6 @@ export const OurStoryPage: React.FC<Props> = ({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#041235] via-transparent to-transparent" />
-                <span className="absolute top-3 sm:top-4 left-3 sm:left-4 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest px-2.5 sm:px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-bold text-amber-300">
-                  PILLAR 01
-                </span>
               </div>
               <div className="p-4 sm:p-6 md:p-8">
                 <h3 className="font-serif font-bold text-xl sm:text-2xl text-white">
@@ -413,9 +390,6 @@ export const OurStoryPage: React.FC<Props> = ({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#041235] via-transparent to-transparent" />
-                <span className="absolute top-3 sm:top-4 left-3 sm:left-4 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest px-2.5 sm:px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-bold text-amber-300">
-                  PILLAR 02
-                </span>
               </div>
               <div className="p-4 sm:p-6 md:p-8">
                 <h3 className="font-serif font-bold text-xl sm:text-2xl text-white">
@@ -442,9 +416,6 @@ export const OurStoryPage: React.FC<Props> = ({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#041235] via-transparent to-transparent" />
-                <span className="absolute top-3 sm:top-4 left-3 sm:left-4 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest px-2.5 sm:px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-bold text-amber-300">
-                  PILLAR 03
-                </span>
               </div>
               <div className="p-4 sm:p-6 md:p-8">
                 <h3 className="font-serif font-bold text-xl sm:text-2xl text-white">
@@ -471,9 +442,6 @@ export const OurStoryPage: React.FC<Props> = ({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#041235] via-transparent to-transparent" />
-                <span className="absolute top-3 sm:top-4 left-3 sm:left-4 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest px-2.5 sm:px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-bold text-amber-300">
-                  PILLAR 04
-                </span>
               </div>
               <div className="p-4 sm:p-6 md:p-8">
                 <h3 className="font-serif font-bold text-xl sm:text-2xl text-white">
@@ -507,11 +475,9 @@ export const OurStoryPage: React.FC<Props> = ({
             {/* Left Content Column */}
             <div className="lg:col-span-7 flex flex-col items-start">
               
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/15 mb-3 sm:mb-4">
-                <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-[#CBD5E1] uppercase">
-                  CHAPTER 03 • THE TASTING REVELATION
-                </span>
-              </div>
+              <span className="font-mono text-[10px] sm:text-xs font-bold tracking-[0.28em] text-[#CBD5E1] uppercase mb-2 sm:mb-3 block">
+                CHAPTER 03 • THE TASTING REVELATION
+              </span>
 
               <h2 className="font-serif font-normal text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-white">
                 Nose and Taste
@@ -668,11 +634,9 @@ export const OurStoryPage: React.FC<Props> = ({
             {/* Right Column: Narrative */}
             <div className="lg:col-span-6 flex flex-col items-start order-1 lg:order-2">
               
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/15 mb-3 sm:mb-4">
-                <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-[#CBD5E1] uppercase">
-                  CHAPTER 04 • LIVING KING-SIZE
-                </span>
-              </div>
+              <span className="font-mono text-[10px] sm:text-xs font-bold tracking-[0.28em] text-[#CBD5E1] uppercase mb-2 sm:mb-3 block">
+                CHAPTER 04 • LIVING KING-SIZE
+              </span>
 
               <h2 className="font-serif font-normal text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
                 The Modern Legacy

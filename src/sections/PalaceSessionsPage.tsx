@@ -287,12 +287,6 @@ export const PalaceSessionsPage: React.FC<Props> = ({
 
         {/* Hero Title Section */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 px-2">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-[#CBD5E1]/50 backdrop-blur-md mb-4 shadow-xl">
-            <span className="font-serif text-[11px] font-bold tracking-[0.3em] uppercase text-[#E2E8F0]">
-              ROYAL MEHFIL • GHAZAL SESSIONS
-            </span>
-          </div>
-
           <h1 className="font-serif font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-white leading-[1.05] drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]">
             POETRY IN <br />
             <span className="gold-gradient-text text-[#E2E8F0]">A GLASS.</span>
@@ -331,7 +325,10 @@ export const PalaceSessionsPage: React.FC<Props> = ({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-[#CBD5E1]/80 font-mono text-[10px] font-bold tracking-widest uppercase hidden sm:inline">
+                  {activeTrack.categoryLabel} • {activeTrack.duration}
+                </span>
                 <a
                   href={`https://www.youtube.com/watch?v=${activeTrack.youtubeId}`}
                   target="_blank"
@@ -342,12 +339,6 @@ export const PalaceSessionsPage: React.FC<Props> = ({
                   <span>YOUTUBE</span>
                   <span className="text-xs">↗</span>
                 </a>
-                <span className="px-3 py-1 rounded-full bg-black/60 border border-[#CBD5E1]/40 text-[#E2E8F0] font-mono text-[10px] font-bold tracking-widest uppercase hidden sm:inline-block">
-                  {activeTrack.categoryLabel}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-[#E2E8F0]/10 border border-[#E2E8F0]/30 text-white font-mono text-[10px] tracking-widest uppercase">
-                  {activeTrack.duration}
-                </span>
               </div>
             </div>
 

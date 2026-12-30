@@ -260,7 +260,7 @@ export const OurCocktailsPage = ({
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-[#00248B]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 border border-white/60 rounded-full backdrop-blur-sm">
+                    <span className="text-white text-xs font-semibold uppercase tracking-[0.22em]">
                       @patiyalapalace
                     </span>
                   </div>
@@ -336,9 +336,6 @@ export const OurCocktailsPage = ({
                       alt={selectedRecipe.name}
                       className="relative w-full h-full object-contain object-center"
                     />
-                    <div className="absolute top-3 left-3 z-10 bg-[#04153B]/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-white border border-[#CBD5E1]/30 shadow-sm">
-                      {selectedRecipe.classicName}
-                    </div>
                   </div>
 
                   <div>
