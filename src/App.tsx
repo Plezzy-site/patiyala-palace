@@ -18,7 +18,6 @@ import { MonkeyCraftSection } from "./sections/MonkeyCraftSection";
 import { MonkeyCocktailsCarousel } from "./sections/MonkeyCocktailsCarousel";
 import { MonkeyCultureCollab } from "./sections/MonkeyCultureCollab";
 import { MonkeyMarquee } from "./sections/MonkeyMarquee";
-import { MonkeyNewsGrid } from "./sections/MonkeyNewsGrid";
 import { MonkeyClubSection } from "./sections/MonkeyClubSection";
 import { MonkeyFooterSection } from "./sections/MonkeyFooterSection";
 
@@ -276,13 +275,10 @@ function App() {
           {/* 6. CONTINUOUS MARQUEE TICKER */}
           <MonkeyMarquee />
 
-          {/* 7. THE DISPATCHES (HERITAGE & CHRONICLES) */}
-          <MonkeyNewsGrid />
-
-          {/* 8. THE ROYAL CIRCLE */}
+          {/* 7. THE ROYAL CIRCLE */}
           <MonkeyClubSection />
 
-          {/* 9. FOOTER */}
+          {/* 8. FOOTER */}
           <MonkeyFooterSection
             onOpenAgeGate={handleResetAgeGate}
             onNavigateHome={() => navigateTo("home")}
