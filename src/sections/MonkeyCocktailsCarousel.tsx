@@ -178,77 +178,93 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
         ======================================================== */}
         <div className="flex flex-col gap-4 sm:gap-6 md:gap-8 relative z-10">
           
-          {/* TOP ROW: 2 Cards (Asymmetric Left ~5 cols, Right ~7 cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 md:gap-8">
+          {/* TOP ROW: 2 Cards (Balanced 2-col with full uncropped glasses & soft ambient edge fill) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
             
-            {/* Top Left Card (5 cols - Portrait / Squarish) */}
+            {/* Top Left Card (Royal Jam Sour) */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
               onClick={() => setActiveCocktail(FIVE_FEATURED_COCKTAILS[0])}
-              className="lg:col-span-5 group relative aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#041235]/80 backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.25)] transition-all duration-500"
+              className="group relative aspect-[3/4] sm:aspect-[4/4] lg:aspect-[5/5] max-h-[540px] w-full rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#050811] backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.2)] transition-all duration-500"
             >
+              {/* Soft ambient fill so wider screens show zero harsh side bars */}
+              <img
+                src={FIVE_FEATURED_COCKTAILS[0].image}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none"
+              />
+              {/* Crisp uncropped drink image */}
               <img
                 src={FIVE_FEATURED_COCKTAILS[0].image}
                 alt={FIVE_FEATURED_COCKTAILS[0].name}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="relative w-full h-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
 
               {/* Corner Pill Badge */}
-              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#020818]/70 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#CBD5E1] group-hover:text-black transition-all duration-300">
+              <div className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
                 +
               </div>
 
               {/* Permanent Elegant Gradient & Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/90 via-[#020818]/30 to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-6 sm:p-8">
-                <span className="text-[10px] font-mono tracking-widest text-[#CBD5E1]/80 uppercase mb-1">
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#020818]/92 via-[#020818]/20 via-40% to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-7">
+                <span className="text-[10px] font-sans font-semibold tracking-[0.22em] text-[#CBD5E1]/85 uppercase mb-1">
                   Signature Serve
                 </span>
                 <h3 className="font-serif font-normal text-xl sm:text-2xl text-white tracking-wide leading-tight">
                   Royal Jam Sour
                 </h3>
-                <p className="font-serif font-light text-xs text-[#CBD5E1]/80 mt-1 line-clamp-1">
+                <p className="font-sans font-light text-xs text-[#CBD5E1]/80 mt-1 line-clamp-1">
                   Artisanal fruit preserves & fresh citrus
                 </p>
-                <div className="mt-3">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
+                <div className="mt-2.5">
+                  <span className="inline-flex items-center gap-1.5 font-sans text-[10px] font-semibold tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
                     Explore Recipe ↗
                   </span>
                 </div>
               </div>
             </motion.div>
 
-            {/* Top Right Card (7 cols - Wide Landscape) */}
+            {/* Top Right Card (Ginger Highball) */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
               onClick={() => setActiveCocktail(FIVE_FEATURED_COCKTAILS[1])}
-              className="lg:col-span-7 group relative aspect-[16/10] sm:aspect-[16/11] lg:aspect-[16/11] rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#041235]/80 backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.25)] transition-all duration-500"
+              className="group relative aspect-[3/4] sm:aspect-[4/4] lg:aspect-[5/5] max-h-[540px] w-full rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#050811] backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.2)] transition-all duration-500"
             >
+              {/* Soft ambient fill so wider screens show zero harsh side bars */}
+              <img
+                src={FIVE_FEATURED_COCKTAILS[1].image}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none"
+              />
+              {/* Crisp uncropped drink image */}
               <img
                 src={FIVE_FEATURED_COCKTAILS[1].image}
                 alt={FIVE_FEATURED_COCKTAILS[1].name}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="relative w-full h-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
 
               {/* Corner Pill Badge */}
-              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#020818]/70 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#CBD5E1] group-hover:text-black transition-all duration-300">
+              <div className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
                 +
               </div>
 
               {/* Permanent Elegant Gradient & Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/90 via-[#020818]/30 to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-6 sm:p-8">
-                <span className="text-[10px] font-mono tracking-widest text-[#CBD5E1]/80 uppercase mb-1">
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#020818]/92 via-[#020818]/20 via-40% to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-7">
+                <span className="text-[10px] font-sans font-semibold tracking-[0.22em] text-[#CBD5E1]/85 uppercase mb-1">
                   The Ritual
                 </span>
                 <h3 className="font-serif font-normal text-xl sm:text-2xl text-white tracking-wide leading-tight">
                   Ginger Highball
                 </h3>
-                <p className="font-serif font-light text-xs text-[#CBD5E1]/80 mt-1 line-clamp-1">
+                <p className="font-sans font-light text-xs text-[#CBD5E1]/80 mt-1 line-clamp-1">
                   Dry ginger ale & expressed orange oils
                 </p>
-                <div className="mt-3">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
+                <div className="mt-2.5">
+                  <span className="inline-flex items-center gap-1.5 font-sans text-[10px] font-semibold tracking-[0.2em] text-[#E2E8F0] group-hover:text-white uppercase transition-colors">
                     Explore Recipe ↗
                   </span>
                 </div>
@@ -257,7 +273,7 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
 
           </div>
 
-          {/* BOTTOM ROW: 3 Equal Cards (2+1 wide on tablet for breathing room) */}
+          {/* BOTTOM ROW: 3 Equal Portrait Cards (aspect-[3/4] shows every glass completely with zero over-zoom) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
             
             {/* Card 3: Bottom Left (Old Fashioned) */}
@@ -265,21 +281,21 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
               onClick={() => setActiveCocktail(FIVE_FEATURED_COCKTAILS[2])}
-              className="group relative aspect-square sm:aspect-[4/5] lg:aspect-square rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#041235]/80 backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.25)] transition-all duration-500"
+              className="group relative aspect-[3/4] rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#050811] backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.2)] transition-all duration-500"
             >
               <img
                 src={FIVE_FEATURED_COCKTAILS[2].image}
                 alt={FIVE_FEATURED_COCKTAILS[2].name}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
 
               {/* Corner Pill Badge */}
-              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
+              <div className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
                 +
               </div>
 
               {/* Permanent Elegant Gradient & Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/90 via-[#020818]/30 to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#020818]/92 via-[#020818]/18 via-38% to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
                 <span className="text-[10px] font-sans font-semibold tracking-[0.22em] text-[#CBD5E1]/85 uppercase mb-1">
                   Connoisseur
                 </span>
@@ -302,21 +318,21 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
               onClick={() => setActiveCocktail(FIVE_FEATURED_COCKTAILS[3])}
-              className="group relative aspect-square sm:aspect-[4/5] lg:aspect-square rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#041235]/80 backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.25)] transition-all duration-500"
+              className="group relative aspect-[3/4] rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#050811] backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.2)] transition-all duration-500"
             >
               <img
                 src={FIVE_FEATURED_COCKTAILS[3].image}
                 alt={FIVE_FEATURED_COCKTAILS[3].name}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
 
               {/* Corner Pill Badge */}
-              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
+              <div className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
                 +
               </div>
 
               {/* Permanent Elegant Gradient & Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/90 via-[#020818]/30 to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#020818]/92 via-[#020818]/18 via-38% to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
                 <span className="text-[10px] font-sans font-semibold tracking-[0.22em] text-[#CBD5E1]/85 uppercase mb-1">
                   Digestif
                 </span>
@@ -339,21 +355,28 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
               onClick={() => setActiveCocktail(FIVE_FEATURED_COCKTAILS[4])}
-              className="sm:col-span-2 lg:col-span-1 group relative aspect-square sm:aspect-[16/9] lg:aspect-square rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#041235]/80 backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.25)] transition-all duration-500"
+              className="sm:col-span-2 lg:col-span-1 group relative aspect-[3/4] sm:aspect-[4/3] lg:aspect-[3/4] rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden bg-[#050811] backdrop-blur-md border border-[#CBD5E1]/40 hover:border-[#E2E8F0] cursor-pointer shadow-2xl hover:shadow-[0_20px_50px_rgba(226,232,240,0.2)] transition-all duration-500"
             >
+              {/* Ambient fill visible on tablet wide span */}
+              <img
+                src={FIVE_FEATURED_COCKTAILS[4].image}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none lg:hidden"
+              />
               <img
                 src={FIVE_FEATURED_COCKTAILS[4].image}
                 alt={FIVE_FEATURED_COCKTAILS[4].name}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="relative w-full h-full object-contain lg:object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
 
               {/* Corner Pill Badge */}
-              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
+              <div className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#020818]/75 backdrop-blur-md border border-[#CBD5E1]/50 flex items-center justify-center text-[#E2E8F0] font-mono text-xs font-bold shadow-md group-hover:bg-[#E2E8F0] group-hover:text-black transition-all duration-300">
                 +
               </div>
 
               {/* Permanent Elegant Gradient & Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020818]/90 via-[#020818]/30 to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#020818]/92 via-[#020818]/18 via-38% to-transparent group-hover:from-black/95 transition-all duration-300 flex flex-col justify-end p-5 sm:p-6">
                 <span className="text-[10px] font-sans font-semibold tracking-[0.22em] text-[#CBD5E1]/85 uppercase mb-1">
                   Manhattan Twist
                 </span>
@@ -423,14 +446,20 @@ export const MonkeyCocktailsCarousel: React.FC<Props> = ({ onSeeAllRecipes }) =>
               }}
               className="relative w-full max-w-3xl bg-[#041235] text-white rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#CBD5E1]/60 shadow-2xl max-h-[88svh] sm:max-h-[90vh] flex flex-col my-auto"
             >
-              {/* Modal Header Banner */}
-              <div className="relative h-48 sm:h-64 md:h-72 w-full overflow-hidden flex-shrink-0">
+              {/* Modal Header Banner (full uncropped cocktail glass with ambient background fill) */}
+              <div className="relative h-64 sm:h-80 w-full overflow-hidden flex-shrink-0 bg-[#040d24]">
+                <img
+                  src={activeCocktail.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none"
+                />
                 <img
                   src={activeCocktail.image}
                   alt={activeCocktail.name}
-                  className="w-full h-full object-cover"
+                  className="relative w-full h-full object-contain object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#041235] via-[#041235]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#041235] via-[#041235]/20 to-transparent pointer-events-none" />
                 
                 {/* Close Button */}
                 <button

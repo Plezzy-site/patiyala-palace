@@ -135,97 +135,29 @@ export const OurCocktailsPage = ({
       <section data-type="recipe-collection" className="w-full py-12 md:py-16">
         <div className="mx-auto w-full max-w-screen-2xl px-6 sm:px-12 lg:px-20">
           
-          {/* Row 1: The 2 Featured Cocktails (The Royal Rob & Maharaja's Revolver) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 mb-12 lg:mb-16">
-            {primaryPair.map((recipe) => (
+          {/* Unified 6-Cocktail Portrait Gallery (matches 2:3 studio photography with zero over-zoom) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-9">
+            {[...primaryPair, ...remainingCocktails].map((recipe) => (
               <div
                 key={recipe.id}
-                className="recipe-card group cursor-pointer flex flex-col justify-between"
+                className="recipe-card group cursor-pointer flex flex-col"
                 onClick={() => handleOpenRecipe(recipe)}
               >
-                {/* Image Frame with exact Don Julio ratio */}
-                <div className="relative aspect-[1.527] overflow-hidden rounded-[24px] bg-[#092F5C]/40 shadow-md group-hover:shadow-2xl transition-all duration-500 border border-[#62A4C6]/25 backdrop-blur-sm group-hover:border-[#91BED3]/60">
+                {/* Portrait Frame (aspect 3:4 closely matches 2:3 glasses so full drink & garnish show cleanly) */}
+                <div className="relative aspect-[3/4] overflow-hidden rounded-[24px] bg-[#050a18] shadow-md group-hover:shadow-2xl transition-all duration-500 border border-[#62A4C6]/25 backdrop-blur-sm group-hover:border-[#CBD5E1]/60">
                   <img
                     src={recipe.image}
                     alt={recipe.name}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
                   />
 
-                  {/* Don Julio Hover Dark Glass Overlay */}
-                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 bg-[#04153B]/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px] rounded-[24px]">
+                  {/* Subtle Hover Dark Glass Overlay */}
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 bg-[#04153B]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px] rounded-[24px]">
                     <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#CBD5E1] mb-2 font-bold">
                       {recipe.classicName}
                     </span>
-                    <p className="font-serif text-center uppercase text-white text-3xl sm:text-5xl lg:text-5xl tracking-wide leading-tight px-4 drop-shadow-md">
-                      {recipe.name}
-                    </p>
-                    <div className="font-sans text-xs sm:text-sm uppercase tracking-[0.25em] text-white underline mt-5 group-hover:text-[#CBD5E1] transition-colors">
-                      VIEW RECIPE
-                    </div>
-                  </div>
-                </div>
-
-                {/* Content Details Below Frame */}
-                <div className="pt-6">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="font-sans text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.25em] text-[#CBD5E1]">
-                      {recipe.classicName}
-                    </span>
-                    <span className="font-sans text-[11px] uppercase tracking-wider text-white/60 font-medium">
-                      {recipe.prepTime} • {recipe.glassware}
-                    </span>
-                  </div>
-
-                  <h2 className="font-serif text-3xl sm:text-4xl capitalize text-white tracking-tight group-hover:text-[#CBD5E1] transition-colors">
-                    {recipe.name}
-                  </h2>
-
-                  <p className="font-sans pt-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#CBD5E1]">
-                    {recipe.subtitle}
-                  </p>
-
-                  <p className="font-sans py-3 text-[14.5px] font-normal leading-[23px] text-white/80 line-clamp-2">
-                    {recipe.description}
-                  </p>
-
-                  <div className="pt-1 flex items-center gap-2">
-                    <button
-                      type="button"
-                      className="font-sans text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.2em] underline text-white group-hover:text-[#CBD5E1] transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <span>View Recipe</span>
-                      <span>→</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Row 2: The Next 4 Cocktails (Boulevard da Badshah, Patiyala Peg, Shahi Jam, Sour Sides of Patiyala) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            {remainingCocktails.map((recipe) => (
-              <div
-                key={recipe.id}
-                className="recipe-card group cursor-pointer flex flex-col justify-between"
-                onClick={() => handleOpenRecipe(recipe)}
-              >
-                {/* Image Frame */}
-                <div className="relative aspect-[1.527] overflow-hidden rounded-[24px] bg-[#092F5C]/40 shadow-md group-hover:shadow-2xl transition-all duration-500 border border-[#62A4C6]/25 backdrop-blur-sm group-hover:border-[#91BED3]/60">
-                  <img
-                    src={recipe.image}
-                    alt={recipe.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-
-                  {/* Don Julio Hover Dark Glass Overlay */}
-                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 bg-[#04153B]/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px] rounded-[24px]">
-                    <span className="font-sans text-[10.5px] uppercase tracking-[0.3em] text-[#CBD5E1] mb-1 font-bold">
-                      {recipe.classicName}
-                    </span>
-                    <p className="font-serif text-center uppercase text-white text-2xl sm:text-3xl lg:text-3xl tracking-wide leading-tight px-3 drop-shadow-md">
+                    <p className="font-serif text-center uppercase text-white text-3xl sm:text-4xl tracking-wide leading-tight px-3 drop-shadow-md">
                       {recipe.name}
                     </p>
                     <div className="font-sans text-xs uppercase tracking-[0.25em] text-white underline mt-4 group-hover:text-[#CBD5E1] transition-colors">
@@ -235,7 +167,7 @@ export const OurCocktailsPage = ({
                 </div>
 
                 {/* Content Details Below Frame */}
-                <div className="pt-5">
+                <div className="pt-5 flex-1 flex flex-col">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <span className="font-sans text-[10.5px] sm:text-[11px] font-extrabold uppercase tracking-[0.25em] text-[#CBD5E1]">
                       {recipe.classicName}
@@ -245,9 +177,9 @@ export const OurCocktailsPage = ({
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl sm:text-3xl capitalize text-white tracking-tight group-hover:text-[#CBD5E1] transition-colors">
+                  <h2 className="font-serif text-2xl sm:text-3xl capitalize text-white tracking-tight group-hover:text-[#CBD5E1] transition-colors">
                     {recipe.name}
-                  </h3>
+                  </h2>
 
                   <p className="font-sans pt-1 text-[11.5px] sm:text-xs font-bold uppercase tracking-wider text-[#CBD5E1]">
                     {recipe.subtitle}
@@ -257,7 +189,7 @@ export const OurCocktailsPage = ({
                     {recipe.description}
                   </p>
 
-                  <div className="pt-1 flex items-center gap-2">
+                  <div className="pt-1 mt-auto flex items-center gap-2">
                     <button
                       type="button"
                       className="font-sans text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.2em] underline text-white group-hover:text-[#CBD5E1] transition-colors inline-flex items-center gap-1.5"
@@ -392,13 +324,19 @@ export const OurCocktailsPage = ({
               >
                 {/* Recipe Hero Media & Info */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                  <div className="relative aspect-[1.3] sm:aspect-[1.25] overflow-hidden rounded-2xl shadow-lg bg-[#092F5C]/40 border border-[#CBD5E1]/25">
+                  <div className="relative aspect-[3/4] max-h-[520px] w-full mx-auto overflow-hidden rounded-2xl shadow-lg bg-[#040d24] border border-[#CBD5E1]/25">
+                    <img
+                      src={selectedRecipe.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-40 pointer-events-none"
+                    />
                     <img
                       src={selectedRecipe.image}
                       alt={selectedRecipe.name}
-                      className="w-full h-full object-cover"
+                      className="relative w-full h-full object-contain object-center"
                     />
-                    <div className="absolute top-3 left-3 bg-[#04153B]/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-white border border-[#CBD5E1]/30 shadow-sm">
+                    <div className="absolute top-3 left-3 z-10 bg-[#04153B]/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-white border border-[#CBD5E1]/30 shadow-sm">
                       {selectedRecipe.classicName}
                     </div>
                   </div>
