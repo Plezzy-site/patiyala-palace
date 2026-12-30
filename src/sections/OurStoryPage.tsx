@@ -257,8 +257,8 @@ export const OurStoryPage: React.FC<Props> = ({
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#CBD5E1]/30 shadow-2xl bg-black/80 group">
                 <img
                   src="/assets/story/patiala_peg_pour.jpg"
-                  alt="The Iconic Patiala Peg Pour in Crystal Glass"
-                  className="w-full h-[280px] sm:h-[420px] md:h-[520px] lg:h-[600px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  alt="Patiyala Palace Crafted Malt Whisky — The Four-Finger Measure"
+                  className="w-full h-[380px] sm:h-[460px] md:h-[520px] lg:h-[600px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20" />
                 
